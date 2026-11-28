@@ -5,6 +5,7 @@ import langCard from "./api/top-langs.js";
 import wakatimeCard from "./api/wakatime.js";
 import gistCard from "./api/gist.js";
 import streakCard from "./api/streak.js";
+import awayCard from "./api/away.js";
 import express from "express";
 
 const app = express();
@@ -16,3 +17,4 @@ app.get("/top-langs", langCard);
 app.get("/wakatime", wakatimeCard);
 app.get("/gist", gistCard);
 app.get("/streak", streakCard);
+app.get("/away", awayCard);

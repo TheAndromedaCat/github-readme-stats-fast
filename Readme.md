@@ -38,6 +38,9 @@
     - [Usage](#usage-st)
     - [Options](#options-st)
     - [Demo](#demo-st)
+- [GitHub Away Status Card](#github-away-status-card)
+    - [Usage](#usage-away)
+    - [Options](#options-away)
 - [GitHub Extra Pins](#github-extra-pins)
     - [Usage](#usage)
     - [Options](#options)
@@ -96,6 +99,7 @@ Change the `?username=` value to your GitHub username.
 | User Stats Card | ``` api/?username=Pranesh-2005``` | 600 seconds (Refreshes every 10 minute) |
 | Top Languages Card | ``` api/top-langs/?username=Pranesh-2005``` | 1 day (Refreshes every day) |
 | Streak Card | ``` api/streak/?username=Pranesh-2005``` | 1 hour (Refreshes every 1 hour) | 
+| Away Status Card | ``` api/away?username=Pranesh-2005``` | 300 seconds (Refreshes every 5 minutes) |
 | WakaTime Card| ``` api/wakatime/?username=PraneshJs``` | 1 day (Refreshes every day) |
 | Repo Pin Card | ``` api/pin/?username=Pranesh-2005&repo=github-readme-stats-fast``` | 7 days (Refreshes every week) |
 | Gist Card | ``` api/gist?id=1345eef09799d4e6ac4c9cce08805875``` | 1 week (Refreshes every week) |
@@ -371,6 +375,63 @@ You can customize the appearance of the streak card using the `theme` parameter.
 ## Demo-st
 
 ![GitHub Streak](https://github-readme-stats-fast.vercel.app/api/streak?username=pranesh-2005)
+
+***
+
+# GitHub Away Status Card
+
+The GitHub Away Status Card displays whether you are currently **Available**, **Away**, or **Busy** by reading your GitHub profile status (including your "Busy / limited availability" flag, status emoji, status message, and expiration time) along with optional schedule, local time, return countdown, and last active GitHub timestamp.
+
+## Usage-away
+
+Change the `?username=` value to your GitHub username.
+
+```md
+[![GitHub Away Status](https://github-readme-stats-fast.vercel.app/api/away?username=Pranesh-2005&theme=radical)](https://github.com/pranesh-2005/github-readme-stats-fast)
+```
+
+**Example with timezone, schedule, and return date:**
+
+```md
+[![GitHub Away Status](https://github-readme-stats-fast.vercel.app/api/away?username=Pranesh-2005&theme=tokyonight&timezone=America/Los_Angeles&working_hours=09:00-17:00&active_days=Mon-Fri&return_date=2026-12-05)](https://github.com/pranesh-2005/github-readme-stats-fast)
+```
+
+**Compact layout example:**
+
+```md
+[![GitHub Away Status](https://github-readme-stats-fast.vercel.app/api/away?username=Pranesh-2005&layout=compact&theme=github_dark)](https://github.com/pranesh-2005/github-readme-stats-fast)
+```
+
+## Options-away
+
+Supports all [common options](#common-options) (`theme`, `title_color`, `text_color`, `icon_color`, `bg_color`, `border_color`, `border_radius`, `hide_border`, `cache_seconds`), plus:
+
+| Name | Description | Type | Default value |
+| --- | --- | --- | --- |
+| `layout` | Card layout style: `default` or `compact`. | enum | `default` |
+| `status` | Manual status override: `available`, `away`, or `busy`. Omit to auto-detect from GitHub profile status. | enum | `null` |
+| `busy_as_away` | Maps GitHub's "Busy" (`indicatesLimitedAvailability`) flag to `away` (set `false` to show `busy`). | boolean | `true` |
+| `away_keywords` | Comma-separated keywords in your GitHub status message that also mark you as `away` (e.g. `vacation,ooo,afk`). | string | `null` |
+| `available_label` / `away_label` / `busy_label` | Custom text shown inside the status badge for each state. | string | `Available` / `Away` / `Busy` |
+| `message` | Explicit custom status message (overrides GitHub status message). | string | `null` |
+| `available_message` / `away_message` / `busy_message` | Fallback messages when your GitHub status message is empty. | string | Built-in defaults |
+| `available_color` / `away_color` / `busy_color` | Hex colors (without `#`) for each status state. | string (hex) | `2ea043` / `d29922` / `f85149` |
+| `status_color` | Single hex color override (without `#`) for the active status indicator. | string (hex) | `null` |
+| `return_date` | Explicit return date (`YYYY-MM-DD` or ISO timestamp). Automatically falls back to your GitHub status `expiresAt` when away. | string | `null` |
+| `return_format` | Return date display style: `both` (`Dec 5 (in 8d)`), `date` (`Dec 5`), or `countdown` (`In 8 days`). | enum | `both` |
+| `timezone` | IANA timezone (e.g. `America/Los_Angeles`, `Europe/London`) or UTC offset (e.g. `UTC-8`, `UTC+5:30`) to display local time. | string | `null` |
+| `time_format` | Local time clock format: `12h` or `24h`. | enum | `12h` |
+| `working_hours` | Working hours range to display (e.g. `09:00-17:00`). | string | `null` |
+| `active_days` | Active working days to display (e.g. `Mon-Fri`, `Mon,Wed,Fri`, `Weekdays`, `Daily`). | string | `null` |
+| `auto_schedule` | Automatically show `away` outside your configured `working_hours` / `active_days` when not already away on GitHub. | boolean | `false` |
+| `hide` | Comma-separated sections to hide: `message`, `return_date`, `time`, `schedule`, `last_active`. | string | `null` |
+| `hide_title` | Hides the card title. | boolean | `false` |
+| `hide_badge` | Hides the right-side circular status ring emblem. | boolean | `false` |
+| `show_icons` | Shows icons next to detail rows. | boolean | `true` |
+| `show_emoji` | Renders your GitHub status emoji inside the status badge (or inline in compact mode). | boolean | `true` |
+| `custom_title` | Custom card title. | string | `<name>'s Status` |
+| `card_width` | Custom card width in pixels. | number | `450` (`420` compact) |
+| `disable_animations` | Disables SVG CSS animations. | boolean | `false` |
 
 ***
 
