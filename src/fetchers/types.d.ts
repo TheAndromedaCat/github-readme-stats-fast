@@ -116,3 +116,17 @@ export type WakaTimeLang = {
   text: string;
   percent: number;
 };
+
+export type AwayStatusData = {
+  name: string;
+  login: string;
+  status: {
+    emoji: string | null;
+    message: string | null;
+    indicatesLimitedAvailability: boolean;
+    expiresAt: string | null;
+    updatedAt: string | null;
+  } | null;
+  lastActive: string | null;
+  lastActivePrecision: "timestamp" | "date" | null;
+};

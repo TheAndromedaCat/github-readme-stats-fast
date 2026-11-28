@@ -62,6 +62,10 @@
         <span>🔥</span>
         <span>Streak Card</span>
       </div>
+      <div class="tab" data-type="away">
+        <span>🌙</span>
+        <span>Away Status</span>
+      </div>
       
       <h2>🔧 Other Cards</h2>
       <div class="tab" data-type="wakatime">
@@ -80,7 +84,7 @@
     
     <div class="main">
       <div class="options">
-        <!-- Core Cards Fields (Stats + Streak + Languages) -->
+        <!-- Core Cards Fields (Stats + Streak + Languages + Away) -->
         <div class="form-group" id="github-group">
           <label for="github-username">
             <span>👤</span>
@@ -123,6 +127,101 @@
           </label>
           <input type="text" id="gist-id" value="bbfce31e0217a3689c8d961a356cb10d" placeholder="Enter gist ID">
         </div>
+
+        <!-- Away Status Card Fields -->
+        <div class="form-group away-field" style="display: none;">
+          <label for="away-status">
+            <span>🟢</span>
+            Status Override
+          </label>
+          <select id="away-status">
+            <option value="" selected>Auto (GitHub Profile Status)</option>
+            <option value="available">Available</option>
+            <option value="away">Away</option>
+            <option value="busy">Busy</option>
+          </select>
+        </div>
+
+        <div class="form-group away-field" style="display: none;">
+          <label for="away-layout">
+            <span>📐</span>
+            Layout
+          </label>
+          <select id="away-layout">
+            <option value="default" selected>Default</option>
+            <option value="compact">Compact</option>
+          </select>
+        </div>
+
+        <div class="form-group away-field" style="display: none;">
+          <label for="away-message">
+            <span>💬</span>
+            Custom Message
+          </label>
+          <input type="text" id="away-message" placeholder="Defaults to GitHub status message">
+        </div>
+
+        <div class="form-group away-field" style="display: none;">
+          <label for="away-return-date">
+            <span>📅</span>
+            Return Date
+          </label>
+          <input type="date" id="away-return-date">
+        </div>
+
+        <div class="form-group away-field" style="display: none;">
+          <label for="away-return-format">
+            <span>⏳</span>
+            Return Display
+          </label>
+          <select id="away-return-format">
+            <option value="both" selected>Date &amp; Countdown</option>
+            <option value="date">Date Only</option>
+            <option value="countdown">Countdown Only</option>
+          </select>
+        </div>
+
+        <div class="form-group away-field" style="display: none;">
+          <label for="away-timezone">
+            <span>🕒</span>
+            Timezone
+          </label>
+          <input type="text" id="away-timezone" list="timezone-list" placeholder="e.g. America/Los_Angeles or UTC-8">
+          <datalist id="timezone-list">
+            <option value="UTC"></option>
+            <option value="America/Los_Angeles"></option>
+            <option value="America/New_York"></option>
+            <option value="Europe/London"></option>
+            <option value="Europe/Berlin"></option>
+            <option value="Asia/Kolkata"></option>
+            <option value="Asia/Tokyo"></option>
+            <option value="Australia/Sydney"></option>
+          </datalist>
+        </div>
+
+        <div class="form-group away-field" style="display: none;">
+          <label for="away-working-hours">
+            <span>🕘</span>
+            Working Hours
+          </label>
+          <input type="text" id="away-working-hours" placeholder="e.g. 09:00-17:00">
+        </div>
+
+        <div class="form-group away-field" style="display: none;">
+          <label for="away-active-days">
+            <span>📆</span>
+            Active Days
+          </label>
+          <input type="text" id="away-active-days" placeholder="e.g. Mon-Fri">
+        </div>
+
+        <div class="form-group away-field" style="display: none;">
+          <label for="away-status-color">
+            <span>🎯</span>
+            Status Accent Color (Hex)
+          </label>
+          <input type="text" id="away-status-color" placeholder="e.g. f59e0b (optional)">
+        </div>
         
         <!-- Theme (Common for all) -->
         <div class="form-group">
@@ -141,6 +240,23 @@
             <option value="nord">Nord</option>
             <option value="gruvbox">Gruvbox</option>
           </select>
+        </div>
+
+        <div class="form-group full-width away-field" style="display: none;">
+          <label>
+            <span>⚙️</span>
+            Display Options
+          </label>
+          <div class="toggle-grid">
+            <label class="toggle-item"><input type="checkbox" id="away-auto-schedule"> Auto-away outside hours</label>
+            <label class="toggle-item"><input type="checkbox" id="away-show-message" checked> Show Message</label>
+            <label class="toggle-item"><input type="checkbox" id="away-show-last-active" checked> Show Last Active</label>
+            <label class="toggle-item"><input type="checkbox" id="away-show-badge" checked> Show Status Ring</label>
+            <label class="toggle-item"><input type="checkbox" id="away-show-emoji" checked> Show GitHub Emoji</label>
+            <label class="toggle-item"><input type="checkbox" id="away-show-icons" checked> Show Icons</label>
+            <label class="toggle-item"><input type="checkbox" id="away-hide-title"> Hide Title</label>
+            <label class="toggle-item"><input type="checkbox" id="away-hide-border"> Hide Border</label>
+          </div>
         </div>
       </div>
       

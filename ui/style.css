@@ -183,6 +183,39 @@
       background: rgba(13, 17, 23, 0.95);
     }
 
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .toggle-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #30363d;
+      background: rgba(13, 17, 23, 0.65);
+    }
+
+    .toggle-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 400;
+      color: #c9d1d9;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-item input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: #2ea043;
+      cursor: pointer;
+      padding: 0;
+    }
+
     .preview {
       flex: 1;
       padding: 32px;
